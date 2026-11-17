@@ -1,0 +1,12 @@
+[submodule "pool-contracts"]
+	path = pool-contracts
+	url = https://github.com/Metricxyz/pool-contracts.git
+[submodule "oracle-contracts"]
+	path = oracle-contracts
+	url = https://github.com/Metricxyz/oracle-contracts.git
+[submodule "periphery-contracts"]
+	path = periphery-contracts
+	url = https://github.com/Metricxyz/periphery-contracts.git
+[submodule "known-issues"]
+	path = known-issues
+	url = https://github.com/Metricxyz/Known_issues.git
