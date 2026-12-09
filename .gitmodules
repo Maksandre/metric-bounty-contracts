@@ -3,7 +3,8 @@
 	url = https://github.com/Metricxyz/pool-contracts.git
 [submodule "oracle-contracts"]
 	path = oracle-contracts
-	url = https://github.com/Metricxyz/oracle-contracts.git
+	url = https://github.com/Maksandre/metric-bounty-contracts.git
+	branch = oracle-contracts-src
 [submodule "periphery-contracts"]
 	path = periphery-contracts
 	url = https://github.com/Metricxyz/periphery-contracts.git
