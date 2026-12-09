@@ -4,7 +4,7 @@ pragma solidity ^0.8.28;
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
 import {IOffchainOracle} from "../../interfaces/IOffchainOracle.sol";
-import {Extsload} from "../utils/Extsload.sol";
+import {Extsload} from "../core/Extsload.sol";
 import {TimeMs} from "../utils/TimeMs.sol";
 
 contract OracleBase is AccessControl, Extsload, IOffchainOracle {
@@ -57,7 +57,7 @@ contract OracleBase is AccessControl, Extsload, IOffchainOracle {
      */
 
     function setPriceGuard(bytes32 feedId, uint128 minPrice, uint128 maxPrice) external checkRole(feedId) {
-        require(minPrice < maxPrice);
+        require(minPrice <= maxPrice);
 
         priceGuard[feedId] = PriceGuard({min: minPrice, max: maxPrice});
 
@@ -68,12 +68,6 @@ contract OracleBase is AccessControl, Extsload, IOffchainOracle {
         pendingStateGuard[feedId] = newGuard;
 
         emit StateGuardPending(feedId, newGuard);
-    }
-
-    function purgePendingStateGuardRole(bytes32 feedId) external checkRole(feedId) {
-        delete pendingStateGuard[feedId];
-
-        emit PendingStateGuardDeleted(feedId);
     }
 
     function acceptStateGuardRole(bytes32 feedId) external {
